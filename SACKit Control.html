@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SACKit Control</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #10141e;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #49a6ff;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #aaa;
+    }
+
+    .card {
+      background: #1d2635;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 15px;
+    }
+
+    .speaker {
+      text-align: center;
+      font-size: 60px;
+    }
+
+    button {
+      background: #399cff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      color: white;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    button:hover {
+      background: #1678dc;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #399cff;
+    }
+
+    .slider {
+      margin: 20px 0;
+    }
+
+    .slider label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .controls {
+      text-align: center;
+    }
+
+    .presets {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .status {
+      color: #8fcaff;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #888;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>🔊 SACKit Control</h1>
+  <p class="subtitle">BOOMit 60700 | Beta v1.0</p>
+
+  <div class="card">
+    <div class="speaker">🔊</div>
+    <h2 style="text-align:center;">SACKit BOOMit</h2>
+    <p class="subtitle">Unofficial Speaker Controller</p>
+  </div>
+
+  <div class="card">
+    <h2>🎵 Music Player</h2>
+
+    <input type="file" id="musicFile" accept="audio/*">
+
+    <p id="songName">No song selected</p>
+
+    <div class="controls">
+      <button onclick="skipBackward()">⏪ 10s</button>
+      <button id="playButton" onclick="togglePlay()" disabled>
+        ▶ Play
+      </button>
+      <button onclick="
