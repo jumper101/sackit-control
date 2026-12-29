@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>SACKit Control</title>
 
 <style>
@@ -143,86 +142,157 @@ footer {
 
 <div class="container">
 
-<h1>🔊 SACKit Control</h1>
-<p class="subtitle">BOOMit Series | Beta v1.1</p>
-
-<div class="card">
-
-  <div class="speaker">🔊</div>
-
-  <h2 style="text-align:center">SACKit BOOMit</h2>
-
-  <div id="connectionStatus" class="status disconnected">
-    🔴 BOOMit not connected
-  </div>
-
-  <button
-    id="connectButton"
-    class="full"
-    onclick="connectSpeaker()">
-    📶 Connect Speaker
-  </button>
-
-  <button
-    id="disconnectButton"
-    class="full"
-    style="display:none;margin-top:10px"
-    onclick="disconnectSpeaker()">
-    Disconnect
-  </button>
-
-  <p id="message" aria-live="polite">
-    Connect your BOOMit speaker to unlock controls.
-  </p>
-
-</div>
-
-<div id="audioControls" class="locked">
+  <h1>🔊 SACKit Control</h1>
+  <p class="subtitle">BOOMit Series | Beta v1.2</p>
 
   <div class="card">
 
-    <h2>🎵 Music Player</h2>
+    <div class="speaker">🔊</div>
 
-    <input
-      type="file"
-      id="musicFile"
-      accept="audio/*"
-      disabled
-    >
+    <h2 style="text-align:center">SACKit BOOMit</h2>
 
-    <p id="songName">No song selected</p>
+    <div id="connectionStatus" class="status disconnected">
+      🔴 BOOMit not connected
+    </div>
 
-    <div class="controls">
+    <button id="connectButton" class="full"
+            onclick="connectSpeaker()">
+      📶 Connect Speaker
+    </button>
 
-      <button id="backButton" onclick="skipBackward()" disabled>
-        ⏪ 10s
-      </button>
+    <button id="disconnectButton" class="full"
+            style="display:none;margin-top:10px"
+            onclick="disconnectSpeaker()">
+      Disconnect
+    </button>
 
-      <button id="playButton" onclick="togglePlay()" disabled>
-        ▶ Play
-      </button>
+    <p id="message" aria-live="polite">
+      Set BOOMit as your default audio output,
+      then press Connect.
+    </p>
 
-      <button id="forwardButton" onclick="skipForward()" disabled>
-        10s ⏩
-      </button>
+  </div>
+
+  <div id="audioControls" class="locked">
+
+    <div class="card">
+
+      <h2>🎵 Music Player</h2>
+
+      <input type="file" id="musicFile"
+             accept="audio/*" disabled>
+
+      <p id="songName">No song selected</p>
+
+      <div class="controls">
+
+        <button id="backButton"
+                onclick="skipBackward()" disabled>
+          ⏪ 10s
+        </button>
+
+        <button id="playButton"
+                onclick="togglePlay()" disabled>
+          ▶ Play
+        </button>
+
+        <button id="forwardButton"
+                onclick="skipForward()" disabled>
+          10s ⏩
+        </button>
+
+      </div>
+
+      <div class="slider">
+
+        <label for="progress">
+          Playback
+          <span id="timeDisplay">0:00 / 0:00</span>
+        </label>
+
+        <input type="range" id="progress"
+               min="0" max="100" value="0" disabled>
+
+      </div>
 
     </div>
 
-    <div class="slider">
+    <div class="card">
 
-      <label>
-        Playback
-        <span id="timeDisplay">0:00 / 0:00</span>
-      </label>
+      <h2>🔊 Volume</h2>
 
-      <input
-        type="range"
-        id="progress"
-        min="0"
-        max="100"
-        value="0"
-        disabled
-      >
+      <div class="slider">
+
+        <label for="volume">
+          Volume
+          <span id="volumeValue">70%</span>
+        </label>
+
+        <input type="range" id="volume"
+               min="0" max="100" value="70" disabled>
+
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <h2>🎚️ Equalizer</h2>
+
+      <div class="controls">
+
+        <button class="preset"
+                onclick="setPreset(0,0,0)" disabled>
+          Normal
+        </button>
+
+        <button class="preset"
+                onclick="setPreset(8,-2,1)" disabled>
+          Bass Boost
+        </button>
+
+        <button class="preset"
+                onclick="setPreset(-2,2,6)" disabled>
+          Clear Sound
+        </button>
+
+      </div>
+
+      <div class="slider">
+
+        <label for="bass">
+          Bass
+          <span id="bassValue">0 dB</span>
+        </label>
+
+        <input type="range" id="bass"
+               min="-12" max="12" value="0" disabled>
+
+      </div>
+
+      <div class="slider">
+
+        <label for="mid">
+          Midrange
+          <span id="midValue">0 dB</span>
+        </label>
+
+        <input type="range" id="mid"
+               min="-12" max="12" value="0" disabled>
+
+      </div>
+
+      <div class="slider">
+
+        <label for="treble">
+          Treble
+          <span id="trebleValue">0 dB</span>
+        </label>
+
+        <input type="range" id="treble"
+               min="-12" max="12" value="0" disabled>
+
+      </div>
 
     </div>
 
@@ -230,132 +300,30 @@ footer {
 
   <div class="card">
 
-    <h2>🔊 Volume</h2>
+    <h2>ℹ️ Connection Information</h2>
 
-    <div class="slider">
+    <p class="info">
+      SACKit Control checks whether BOOMit is
+      your computer's default audio output.
+    </p>
 
-      <label>
-        Volume
-        <span id="volumeValue">70%</span>
-      </label>
+    <p class="info">
+      Your browser must allow audio output detection.
+      The speaker must already be connected to Windows.
+    </p>
 
-      <input
-        type="range"
-        id="volume"
-        min="0"
-        max="100"
-        value="70"
-        disabled
-      >
-
-    </div>
+    <p class="info">
+      Equalizer and volume controls affect music
+      played inside SACKit Control only.
+    </p>
 
   </div>
 
-  <div class="card">
-
-    <h2>🎚️ Equalizer</h2>
-
-    <div class="controls">
-
-      <button class="preset" onclick="setPreset(0,0,0)" disabled>
-        Normal
-      </button>
-
-      <button class="preset" onclick="setPreset(8,-2,1)" disabled>
-        Bass Boost
-      </button>
-
-      <button class="preset" onclick="setPreset(-2,2,6)" disabled>
-        Clear Sound
-      </button>
-
-    </div>
-
-    <div class="slider">
-
-      <label>
-        Bass
-        <span id="bassValue">0 dB</span>
-      </label>
-
-      <input
-        type="range"
-        id="bass"
-        min="-12"
-        max="12"
-        value="0"
-        disabled
-      >
-
-    </div>
-
-    <div class="slider">
-
-      <label>
-        Midrange
-        <span id="midValue">0 dB</span>
-      </label>
-
-      <input
-        type="range"
-        id="mid"
-        min="-12"
-        max="12"
-        value="0"
-        disabled
-      >
-
-    </div>
-
-    <div class="slider">
-
-      <label>
-        Treble
-        <span id="trebleValue">0 dB</span>
-      </label>
-
-      <input
-        type="range"
-        id="treble"
-        min="-12"
-        max="12"
-        value="0"
-        disabled
-      >
-
-    </div>
-
-  </div>
-
-</div>
-
-<div class="card">
-
-  <h2>ℹ️ Connection Information</h2>
-
-  <p class="info">
-    Pair your BOOMit speaker in your device's
-    Bluetooth settings before connecting.
-  </p>
-
-  <p class="info">
-    Speaker detection requires a supported browser
-    and permission to select an audio output.
-  </p>
-
-  <p class="info">
-    Audio controls only affect music played
-    inside SACKit Control.
-  </p>
-
-</div>
-
-<footer>
-  SACKit Control v1.1 Beta<br>
-  Developed by jumper101<br>
-  Unofficial project. Not affiliated with SACKit.
-</footer>
+  <footer>
+    SACKit Control v1.2 Beta<br>
+    Developed by jumper101<br>
+    Unofficial project. Not affiliated with SACKit.
+  </footer>
 
 </div>
 
@@ -363,19 +331,18 @@ footer {
 const audio = new Audio();
 
 let connected = false;
-let selectedDeviceId = null;
 let audioContext = null;
 let bassFilter = null;
 let midFilter = null;
 let trebleFilter = null;
 let fileURL = null;
+let checking = false;
 
 const get = id => document.getElementById(id);
 
 const musicFile = get("musicFile");
 const playButton = get("playButton");
 const progress = get("progress");
-
 const volume = get("volume");
 const bass = get("bass");
 const mid = get("mid");
@@ -385,48 +352,128 @@ audio.volume = 0.7;
 
 // CONNECTION
 
+function isBoomit(name) {
+  return /boom\s*it/i.test(name || "");
+}
+
+async function checkDefaultOutput() {
+
+  if (!navigator.mediaDevices?.enumerateDevices) {
+    throw new Error("Audio output detection is unavailable.");
+  }
+
+  const devices =
+    await navigator.mediaDevices.enumerateDevices();
+
+  return devices.find(device =>
+    device.kind === "audiooutput" &&
+    device.deviceId === "default"
+  );
+
+}
+
 async function connectSpeaker() {
 
-  get("message").textContent = "Searching for audio output...";
+  if (checking) return;
 
-  if (!navigator.mediaDevices ||
-      !navigator.mediaDevices.selectAudioOutput ||
-      !audio.setSinkId) {
+  checking = true;
+  get("connectButton").disabled = true;
 
-    get("message").textContent =
-      "Your browser does not support audio output selection.";
-
-    return;
-  }
+  get("message").textContent =
+    "Checking your default audio output...";
 
   try {
 
-    const device =
-      await navigator.mediaDevices.selectAudioOutput();
+    let device = await checkDefaultOutput();
 
-    const deviceName = device.label || "";
+    // Request permission if the default output cannot be identified.
 
-    if (!deviceName.toLowerCase().includes("boomit")) {
+    if ((!device || !isBoomit(device.label)) &&
+        navigator.mediaDevices.selectAudioOutput) {
+
+      try {
+
+        await navigator.mediaDevices.selectAudioOutput();
+
+        device = await checkDefaultOutput();
+
+      } catch (error) {
+        console.warn("Output permission unavailable:", error);
+      }
+
+    }
+
+    if (!device) {
+
+      setConnected(false);
 
       get("message").textContent =
-        "Selected device is not a BOOMit speaker.";
+        "Your browser cannot identify the default audio output.";
 
       return;
     }
 
-    await audio.setSinkId(device.deviceId);
+    if (!isBoomit(device.label)) {
 
-    selectedDeviceId = device.deviceId;
+      setConnected(false);
+
+      get("message").textContent = device.label
+        ? "Current default output: " + device.label +
+          ". Please select BOOMit in Windows."
+        : "The browser cannot read your default output name.";
+
+      return;
+    }
+
+    // Use the system default audio output.
+
+    if (typeof audio.setSinkId === "function") {
+      await audio.setSinkId("");
+    }
 
     setConnected(true);
 
     get("message").textContent =
-      "Selected audio output: " + deviceName;
+      "Default output verified: " + device.label;
+
+    announceConnection();
 
   } catch (error) {
 
+    setConnected(false);
+
     get("message").textContent =
-      "Connection failed or permission was denied.";
+      error.message || "Connection check failed.";
+
+  } finally {
+
+    checking = false;
+    get("connectButton").disabled = false;
+
+  }
+
+}
+
+function announceConnection() {
+
+  if (!("speechSynthesis" in window)) return;
+
+  try {
+
+    speechSynthesis.cancel();
+
+    const speech =
+      new SpeechSynthesisUtterance("BOOMit connected");
+
+    speech.lang = "en-US";
+    speech.rate = 0.95;
+    speech.volume = 1;
+
+    speechSynthesis.speak(speech);
+
+  } catch (error) {
+
+    console.warn("Speech unavailable:", error);
 
   }
 
@@ -438,66 +485,56 @@ function setConnected(value) {
 
   const status = get("connectionStatus");
 
-  const controls = get("audioControls");
+  status.textContent = connected
+    ? "🟢 BOOMit connected"
+    : "🔴 BOOMit not connected";
 
-  if (connected) {
+  status.className = connected
+    ? "status connected"
+    : "status disconnected";
 
-    status.textContent = "🟢 BOOMit connected";
-    status.className = "status connected";
+  get("audioControls").classList.toggle(
+    "locked",
+    !connected
+  );
 
-    controls.classList.remove("locked");
+  get("connectButton").style.display =
+    connected ? "none" : "block";
 
-    get("connectButton").style.display = "none";
-    get("disconnectButton").style.display = "block";
+  get("disconnectButton").style.display =
+    connected ? "block" : "none";
 
-  } else {
-
+  if (!connected) {
     audio.pause();
-
-    status.textContent = "🔴 BOOMit not connected";
-    status.className = "status disconnected";
-
-    controls.classList.add("locked");
-
-    get("connectButton").style.display = "block";
-    get("disconnectButton").style.display = "none";
-
+    playButton.textContent = "▶ Play";
   }
 
   musicFile.disabled = !connected;
   volume.disabled = !connected;
-
   bass.disabled = !connected;
   mid.disabled = !connected;
   treble.disabled = !connected;
 
-  progress.disabled = !connected || !audio.src;
+  const musicReady = connected && !!audio.src;
 
-  get("backButton").disabled = !connected || !audio.src;
-  get("forwardButton").disabled = !connected || !audio.src;
+  progress.disabled = !musicReady;
+  playButton.disabled = !musicReady;
 
-  playButton.disabled = !connected || !audio.src;
+  get("backButton").disabled = !musicReady;
+  get("forwardButton").disabled = !musicReady;
 
   document.querySelectorAll(".preset").forEach(button => {
     button.disabled = !connected;
   });
 
-  if (!connected) {
-    playButton.textContent = "▶ Play";
-  }
-
 }
 
-async function disconnectSpeaker() {
+function disconnectSpeaker() {
 
   setConnected(false);
 
-  selectedDeviceId = null;
-
-  try {
-    await audio.setSinkId("");
-  } catch (error) {
-    // The browser may not allow resetting the output.
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
   }
 
   get("message").textContent =
@@ -505,39 +542,32 @@ async function disconnectSpeaker() {
 
 }
 
-// CHECK AUDIO OUTPUT CHANGES
+// DETECT OUTPUT CHANGES
 
-if (navigator.mediaDevices) {
+if (navigator.mediaDevices?.addEventListener) {
 
   navigator.mediaDevices.addEventListener(
     "devicechange",
     async () => {
 
-      if (!connected || !selectedDeviceId) return;
+      if (!connected || checking) return;
 
       try {
 
-        const devices =
-          await navigator.mediaDevices.enumerateDevices();
+        const device = await checkDefaultOutput();
 
-        const selected = devices.find(device =>
-          device.kind === "audiooutput" &&
-          device.deviceId === selectedDeviceId
-        );
+        if (!device || !isBoomit(device.label)) {
 
-        if (!selected ||
-            !selected.label.toLowerCase().includes("boomit")) {
-
-          await disconnectSpeaker();
+          disconnectSpeaker();
 
           get("message").textContent =
-            "BOOMit audio output is no longer available.";
+            "BOOMit is no longer the verified default output.";
 
         }
 
       } catch (error) {
 
-        // Device information may be unavailable.
+        disconnectSpeaker();
 
       }
 
@@ -554,6 +584,10 @@ function initializeAudio() {
 
   const AudioContextClass =
     window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) {
+    throw new Error("Web Audio is not supported.");
+  }
 
   audioContext = new AudioContextClass();
 
@@ -626,11 +660,13 @@ async function togglePlay() {
     if (audio.paused) {
 
       await audio.play();
+
       playButton.textContent = "⏸ Pause";
 
     } else {
 
       audio.pause();
+
       playButton.textContent = "▶ Play";
 
     }
@@ -648,14 +684,14 @@ function skipForward() {
 
   if (!connected || !audio.src) return;
 
-  const end = Number.isFinite(audio.duration)
-    ? audio.duration
-    : audio.currentTime + 10;
+  if (Number.isFinite(audio.duration)) {
 
-  audio.currentTime = Math.min(
-    audio.currentTime + 10,
-    end
-  );
+    audio.currentTime = Math.min(
+      audio.currentTime + 10,
+      audio.duration
+    );
+
+  }
 
 }
 
@@ -764,6 +800,16 @@ function setPreset(bassValue, midValue, trebleValue) {
   updateEqualizer();
 
 }
+
+// CLEANUP
+
+window.addEventListener("beforeunload", function() {
+
+  if (fileURL) {
+    URL.revokeObjectURL(fileURL);
+  }
+
+});
 </script>
 
 </body>
